@@ -15,7 +15,7 @@
 Varmista että sinulla on asennettu ja päivitetty **RallySimFans Richard Burns Rally** peli RallySimFans.hu -sivulta !
 
 
-1. Lataa **Emma V3 Finnish v1.0.zip**-paketti
+1. Lataa **Emma.V3.Finnish.v1.0.zip**-paketti
 2. Pura zip-paketti RBR-pelin alikansioon \codrivers , esim.
 
   - C:\Richard Burns Rally\codrivers\
@@ -35,10 +35,10 @@ Emma on suomenkielinen, naisääneen perustuva kartanlukijan äänipaketti, jonk
 
 Projektin perusta:
 
-- **Jannemod V3 Pacenote:** Emma kättää **Janne Laahasen luomaa V3‑nuottistandardia** (https://www.youtube.com/@JanneLaahanen), mikä on ollut merkittävä RBR-rallisimulaation pioneerityötä ja pohjana tälle kartturipaketille. *Kiitos Janne!*
-- **Luppis V3 Pacenotes:** Tämä kartturiprojekti toimii erinomaisesti **Luppis V3-nuottien** kanssa (https://luppisrbr.blogspot.com/).  **Jannemod V3 Pacenote‑yhteensopivat** Luppiksen nuotit ovat saataville useimmille, ellei jopa kaikille RSF RBR-pätkille. Nämä valmiit nuotit ovat olleet motivaattorina tämänkin kartturimodin tekemiselle. *Kiitos Luppis!*  
+- **Jannemod V3 Pacenote:** Emma käyttää **Janne Laahasen luomaa V3‑nuottistandardia** (https://www.youtube.com/@JanneLaahanen), mikä on ollut merkittävä RBR-rallisimulaation pioneerityötä ja pohjana tälle kartturipaketille. *Kiitos Janne!*
+- **Luppis V3 Pacenotes:** Tämä kartturiprojekti toimii erinomaisesti **Luppis V3-nuottien** kanssa (https://luppisrbr.blogspot.com/).  **Jannemod V3 Pacenote‑yhteensopivat** Luppiksen nuotit ovat saatavilla useimmille, ellei jopa kaikille RSF RBR-pätkille. Nämä valmiit nuotit ovat olleet motivaattorina tämänkin kartturimodin tekemiselle. *Kiitos Luppis!*  
 
-Kaikki äänet on tuotettu Microsoft Azure Neural TTS‑palvelulla, maksullista S0‑resurssia käyttäen. Koko työnkulku äänien generoinnista ja jälkikäsittelystä aina lopullisiin Pacenote pluginin INI-tiedostojen muodostamiseen, on tehty skriptaamalla ja on 'melko pienellä vaivalla' toistettavissa ja monistettavissa. Vain pioentä osaa äänistä on pitänyt hienosäätää ja generoida uusiksi eri parameteille.
+Kaikki äänet on tuotettu Microsoft Azure Neural TTS‑palvelulla, maksullista S0‑resurssia käyttäen. Koko työnkulku äänien generoinnista ja jälkikäsittelystä aina lopullisiin Pacenote pluginin INI-tiedostojen muodostamiseen, on tehty skriptaamalla ja on 'melko pienellä vaivalla' toistettavissa ja monistettavissa. Vain pientä osaa äänistä on pitänyt hienosäätää ja generoida uusiksi eri parametreillä.
 
 Pacenote pluginin käyttämien INI-tiedostojen fraasit on pitkälti suomennettu. Tämä voi näyttää erikoiselle, jos on tottunut katselemaan englanninkielisiä versiota. Fraasit ja termit voivat poiketa Jannemod V3:sta, mikä on tarkoituksenmukaista, koska tavoitteena ei ole ollut vain kloonata ja kopioida olemassa olevaa. Määräävä tekijä Pacenote plugin:ssa kun on nuotin ID-numero ja mitä sen halutaan nuottikielessa kuvata. Kuvauksissa voi siten olla eroja, mutta pääsääntöisesti kuitenkin nuottikielen pitäisi vastata sitä, mitä Janne on 'standardoinut'.
 
