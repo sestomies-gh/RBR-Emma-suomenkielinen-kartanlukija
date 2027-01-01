@@ -44,22 +44,20 @@
   <h1>RBR Emma-kartturin konfiguraattori</h1>
   <h2>Tällä sivulla voit muokata laajemmin Emma-kartturin äänivalikoimaa. Tämä on osin samanlainen kuin RSF Launcherissa tehtävät muokkaukset, mutta tarjoaa erilaisen käyttöliittymän ja enemmän valmiita vaihtoehtoja.</h2>
   <p class="note">Tee kohdat 1–4 järjestyksessä. Vain kohta 2 on vapaaehtoinen.</p>
-
   <section class="step">
     <h2><b>1</b>Valitse peruskartturi</h2>
-    <p class="note">Peruskartturi määrää oletusnuotit ja sanajärjestyksen: Suunta vai Kuvaus ensin. <b>Oma kartturi</b>-vaihtoehdolla voit sekoittaa nuotteja, että suunta tuleekin kuvaksen jälkeen: (suunta lopussa. Voit myös vaihtaa nuottiskaalan nurinkurikseksi halutessasi, esim. numerot 1-9</p>
+    <p class="note">Peruskartturi määrää oletusnuotit ja sanajärjestyksen: Suunta vai Kuvaus ensin. <b>Oma kartturi</b>-vaihtoehdolla voit sekoittaa nuotteja myös niin, että suunta tuleekin kuvauksen jälkeen: (suunta lopussa). Voit myös vaihtaa nuottiskaalan nurinkurikseksi halutessasi, esim. numerot 1-9.</p>
 	<p><label for="base">Peruskartturi</label> <select id="base"></select></p>
     <p><label for="nick">Lempinimi</label> <input type="text" id="nick" maxlength="20" size="22" placeholder="vapaaehtoinen"> <span class="note">Paketin nimi: <b class="pkgname"></b></span></p>
     <div class="top">
       <label for="simple">SIMPLE (ei ½-luokkia -> vain 8 mutkanuottia)</label><span><input type="checkbox" id="simple"></span>
-      <label for="incid">ID mukaan nuotin nimeen (Pacenote pluginin GUI)</label><span><input type="checkbox" id="incid"></span>
     </div>
   </section>
 
   <section class="step">
     <h2><b>2</b>Muokkaa nuotteja <small>(vapaaehtoinen)</small></h2>
-    <p class="note">"Oma kartturi": jokaisen mutkaluokan nuotin voi valita vapaasti; kirraa-, to- ja aukee-nuotit seuraavat valintaa. Oranssi ja ⚠ = toisen luokan nuotti, vihreä = oman luokan valinta. Luokka tarkoittaa mutkan jyrkkyyttä, JanneV3-standardissa niitä on 16 kpl.</p>
-    <p class="note">Valintasi tallentuvat automaattisesti tähän selaimeen. Varmuuskopioi ne tai siirrä toiselle koneelle näillä:</p>
+    <p class="note">"Oma kartturi": jokaisen mutkaluokan nuotin voi valita vapaasti; kirraa-, to- ja aukee-nuotit seuraavat valintaa. Oranssi ja ⚠ = toisen luokan nuotti, vihreä = oman luokan nuotti. Luokka tarkoittaa mutkan jyrkkyyttä, JanneV3-standardissa niitä on 16 kpl.</p>
+    <p class="note">Muokkausvalintasi tallentuvat automaattisesti tähän selaimeen. Varmuuskopioi ne tai siirrä toiselle koneelle painikkeilla:</p>
     <p class="buttons">
       <button id="save">Tallenna valinnat tiedostoon</button>
       <button id="load">Lataa valinnat tiedostosta</button>
@@ -75,20 +73,18 @@
 
   <section class="step" id="step3">
     <h2><b>3</b>Lataa asennuspaketti</h2>
-    <p><label><input type="checkbox" id="withaudio" checked> Mukaan myös Audio-kansion äänet (korvaa pelin ääniä 3,2,1, Aja, ...)</label></p>
     <p class="note" id="ownpack" hidden>Sivu on avattu omalta koneelta, joten valitse ensin <b>Emma_aanet.zip</b>: <input type="file" id="zips" accept=".zip"></p>
-    <p><button class="main" id="install">Lataa Emma-asennuspaketti</button></p>
+    <p><button class="main" id="install">Lataa RSF Launcher kartturi-paketti</button></p>
     <div id="status" class="warn"></div>
   </section>
 
   <section class="step">
     <h2><b>4</b>Asenna peliin</h2>
     <ol>
-      <li>Sulje peli.</li>
-      <li>Jotta voit palauttaa edellisen kartturisi, varmuuskopioi pelin kansiot <b>Audio</b> ja <b>Plugins\Pacenote</b>.</li>
-      <li>Pura juuri ladattu zip-asennuspaketti <b class="pkgname"></b> (Lataukset/Downloads -kansiosta) RBR-pelin pääkansioon, jossa <b>Audio</b> ja <b>Plugins</b>-kansiot ovat.</li>
-      <li>Kun kysytään, korvaa kaikki tiedostot, että uusi kartturi istahtaa vierellesi!.</li>
-	  <li>Aja!</li>
+      <li>Sulje peli ja RSF Launcher.</li>
+      <li>Pura juuri ladattu <b class="pkgname"></b> (Lataukset/Downloads-kansiosta) RBR-pelin <b>codrivers</b>-kansioon.</li>
+      <li>Avaa RSF Launcher, valitse uusi kartanlukija ja paina <b>Käytä tätä kartanlukijaa / Use this co-driver</b>.</li>
+      <li>Aja!</li>
     </ol>
   </section>
 </main>
@@ -540,12 +536,33 @@ async function unzip(buf) {
   }
   return out;
 }
-// Koko asennuspaketti: äänet + valintojen mukaiset ini-tiedostot, polut pelin pääkansiosta
-async function buildPackage(soundZip, opt, audio) {
-  const files = {};
-  for (const e of await unzip(soundZip)) if (audio || !e.name.startsWith("Audio/")) files[e.name] = await e.data();
-  for (const [path, text] of Object.entries(generate(opt))) files["Plugins/" + path] = text;
-  return files;
+// RSF Launcher: codrivers-kansioon kansio <nimi>\ = metadata.json + <nimi>.zip (copy\ ja merge\), sama rakenne kuin kartturi_rsf:ssä
+const RSF_SOUNDS = "EMMA_RSF";   // oma äänikansio, ei koske pelin EMMA-kansioon
+async function buildRsfPackage(soundZip, opt, name, when) {
+  const ini = generate(Object.assign({}, opt, { codriver: RSF_SOUNDS, includeId: false,
+    keyOf: r => val(r, "PACENOTE").replace(/^\[PACENOTE::|\]$/g, "") }));
+  delete ini["Pacenote/PaceNote.ini"];
+  const inner = {}, used = new Set();
+  for (const [path, text] of Object.entries(ini)) {
+    for (const m of text.matchAll(/^Snd\d+=(.+)$/gm)) used.add(m[1]);
+    inner["copy/Plugins/" + path] = text;
+  }
+  for (const e of await unzip(soundZip)) {
+    const file = e.name.slice(e.name.lastIndexOf("/") + 1);
+    if (e.name.startsWith("Audio/")) { inner["copy/" + e.name] = await e.data(); }
+    else if (used.delete(file)) inner[`copy/Plugins/Pacenote/sounds/${RSF_SOUNDS}/${file}`] = await e.data();
+  }
+  if (used.size) throw new Error("Äänipaketista puuttuu: " + [...used].slice(0, 5).join(", "));
+  // merge: pelaajan muut PaceNote.ini-asetukset säilyvät
+  inner["merge/Plugins/Pacenote/PaceNote.ini"] = `[SETTINGS]\nsounds=${RSF_SOUNDS}\nlanguage=english\n`;
+  const metadata = { schema: 1, language: "Finnish", author: "sestomies",
+    description: "EMMA, suomenkielinen TTS-generoitu kartturi. Muokattu RBR Emma-kartturin konfiguraattorilla githubissa",
+    links: [{ type: "html", url: "https://sestomies-gh.github.io/RBR-Emma-suomenkielinen-kartanlukija/" }],
+    archives: { [name + ".zip"]: { options: [] } } };
+  return {
+    [`${name}/metadata.json`]: JSON.stringify(metadata, null, 1),
+    [`${name}/${name}.zip`]: new Uint8Array(await new Blob(makeZip(inner, when)).arrayBuffer()),
+  };
 }
 </script>
 
@@ -557,11 +574,12 @@ let choices = { rows: {}, corners: {} };
 let codriver = DATA.codriver;
 
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
-function state() { return { base: $("base").value, codriver, nick: $("nick").value, includeId: $("incid").checked, simple: $("simple").checked, choices }; }
-// tiedostonimen runko: Emma_NOTEnumero[_lempinimi]; Windowsin kieltämät merkit ja välit -> _
+function state() { return { base: $("base").value, codriver, nick: $("nick").value, simple: $("simple").checked, choices }; }
+// tiedostonimen runko: Emma V3 NOTEnumero [lempinimi]; "V3" = launcher tunnistaa JanneV3-yhteensopivaksi.
+// Lempinimessä Windowsin kieltämät merkit ja välit -> _
 function fileStem() {
   const nick = $("nick").value.trim().replace(/[<>:"\/\\|?*\s\x00-\x1f]+/g, "_");
-  return "Emma_NOTE" + noteNum($("base").value) + (nick ? "_" + nick : "");
+  return "Emma V3 NOTE" + noteNum($("base").value) + (nick ? " " + nick : "");
 }
 function showName() { for (const e of document.querySelectorAll(".pkgname")) e.textContent = fileStem() + ".zip"; }
 function remember() { try { localStorage.setItem(STORE, JSON.stringify(state())); } catch (e) {} }
@@ -681,7 +699,6 @@ function download(name, parts, type) {
 function setState(s) {
   if (BASE_COLS.includes(s.base) || s.base === OWN) $("base").value = s.base;
   $("nick").value = String(s.nick || "").slice(0, 20);
-  $("incid").checked = !!s.includeId;
   $("simple").checked = !!s.simple;
   const c = s.choices || {};
   choices = { rows: Object.assign({}, c.rows), corners: Object.assign({}, c.corners) };
@@ -697,7 +714,6 @@ setState(saved || { base: BASE_COLS[0], codriver: DATA.codriver });
 
 $("base").onchange = changed;
 $("simple").onchange = changed;
-$("incid").onchange = remember;
 $("nick").oninput = () => { remember(); showName(); };
 
 // ---- asennuspaketti ----
@@ -717,11 +733,10 @@ $("install").onclick = async () => {
     $("install").disabled = true;
     status("Kootaan pakettia…");
     const now = new Date(), p = n => String(n).padStart(2, "0");
-    const opt = Object.assign(state(), { codriver: "EMMA", date: `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}` });
-    const files = await buildPackage(await soundPack(), opt, $("withaudio").checked);
-    const name = fileStem() + ".zip";
-    download(name, makeZip(files, now), "application/zip");
-    status(`✔ ${name} ladattu. Jatka kohtaan 4.`);
+    const opt = Object.assign(state(), { date: `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}` });
+    const stem = fileStem(), files = await buildRsfPackage(await soundPack(), opt, stem, now);
+    download(stem + ".zip", makeZip(files, now), "application/zip");
+    status(`✔ ${stem}.zip ladattu. Jatka kohtaan 4.`);
   } catch (err) {
     status("Paketin teko epäonnistui: " + err.message);
   } finally { $("install").disabled = false; }
