@@ -10,12 +10,12 @@
 
 ---
 
-# Käyttöönotto tapahtuu suoraan RSF Launcherista
+# Käyttöönotto suoraan RSF Launcherista-ohje
 
 Varmista että sinulla on asennettu ja päivitetty **RallySimFans Richard Burns Rally** peli RallySimFans.hu -sivulta !
 
 
-1. Lataa **Emma.V3.Finnish.v1.0.zip**-paketti
+1. Lataa [**uusin Emma-paketti**](https://github.com/sestomies-gh/RBR-Emma-suomenkielinen-kartanlukija/releases/latest)
 2. Pura zip-paketti RBR-pelin alikansioon \codrivers , esim.
 
   - C:\Richard Burns Rally\codrivers\
@@ -28,6 +28,15 @@ Edellisen kartturin palautus tai oletuskartturin käyttöönotto tapahtuu RSF La
 
 
 ---
+
+# Vaihtoehto Emma-kartturin nuottivalintoihin ja muokkaamiseen
+
+[Avaa RBR Emma-kartturin konfiguraattori](https://sestomies-gh.github.io/RBR-Emma-suomenkielinen-kartanlukija/)
+
+Valitse ja vaihda fraaseja, anna lempinimi ja lataa RSF Launcher yhteensopiva kartturi-paketti. Pura se RBR-pelin `codrivers`-kansioon ja ota kartanlukija käyttöön.
+
+---
+
 ## 🎧 Tietoa projektista suomeksi <img src="/web/asset/fi.png"></img>
 
 Emma on suomenkielinen, naisääneen perustuva kartanlukijan äänipaketti, jonka tavoitteena on tuottaa selkeät ja yhdenmukaiset nuottikutsut RBR:ään.
