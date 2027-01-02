@@ -4,7 +4,7 @@
 
 ---
 
-# RBR-Emma-finnish-tts-codriver <img src="/web/asset/fi.png"></img> 
+# RBR-Emma-suomenkielinen-tts-kartturi <img src="/web/asset/fi.png"></img> 
 
 “Emma” – Suomenkielinen, naisääneen perustuva kartanlukijapaketti **RallySimFans Richard Burns Rally** ‑peliin. Äänet on tuotettu **Microsoft Azure Neural TTS** ‑teknologialla.
 
